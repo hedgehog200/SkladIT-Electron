@@ -1,0 +1,48 @@
+{
+  "name": "sklad-it",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Склад ИТ-активов ООО «Смешнявки» — Electron + React + Node.js ядро",
+  "main": "build/electron/src/main.js",
+  "scripts": {
+    "build:main": "tsc -p tsconfig.json",
+    "build:ui": "vite build frontend",
+    "build": "npm run build:main && npm run build:ui",
+    "start": "npm run build && electron .",
+    "app": "electron .",
+    "dev": "npm run build:main && node scripts/dev.mjs",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "test": "npm run build:main && node scripts/selftest.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p frontend/tsconfig.json --noEmit",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^34.5.8",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.skladit.app",
+    "productName": "Склад ИТ-активов",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "build/**/*",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
