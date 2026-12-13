@@ -265,7 +265,7 @@ export const Equipment: React.FC<Props> = ({ state, onRun, busy }) => {
       {editor && (
         <Modal
           title={editor.id ? 'Редактирование актива' : 'Новый актив'}
-          subtitle="Инвентарный номер уникален, зона — из справочника ПР №14."
+          subtitle="Инвентарный номер уникален, зона — из справочника зон склада."
           onClose={() => setEditor(null)}
           footer={
             <>

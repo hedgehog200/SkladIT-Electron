@@ -89,7 +89,7 @@ export default function App() {
 
   const handleSeed = async () => {
     setSeedOpen(false);
-    await run('seed', {}, 'Демо-данные «Практической работы №14» загружены.');
+    await run('seed', {}, 'Демонстрационные данные загружены.');
   };
 
   const handleExport = async () => {
@@ -202,7 +202,7 @@ export default function App() {
       {seedOpen && (
         <Modal
           title="Загрузить демо-данные?"
-          subtitle="Данные «Практической работы №14»: 14 позиций ЦУС, 18 зон, 8 расходников, 2 инцидента."
+          subtitle="Эталонный набор: 14 позиций ЦУС, 18 зон, 8 расходников, 2 инцидента."
           onClose={() => setSeedOpen(false)}
           footer={
             <>

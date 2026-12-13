@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, counts
         <Icon name="database" size={15} />
         <span>{dataFile ? 'sklad.json подключён' : 'Файл данных не найден'}</span>
       </div>
-      <div className="version">Версия {version ?? '1.0.0'} · ПР №14</div>
+      <div className="version">Версия {version ?? '1.0.0'} · Склад ИТ</div>
     </div>
   </aside>
 );
